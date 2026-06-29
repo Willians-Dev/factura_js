@@ -1,0 +1,22 @@
+.factura-preview {
+  background: #ffffff;
+  border: 1px solid #ddd;
+}
+
+.card-header {
+  font-weight: bold;
+}
+
+h1,
+h2,
+h5 {
+  font-weight: 700;
+}
+
+table th {
+  font-weight: 700;
+}
+
+button {
+  min-width: 140px;
+}

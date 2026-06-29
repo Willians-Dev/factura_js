@@ -1,0 +1,125 @@
+<div class="container py-4">
+  <h1 class="mb-4 text-center">Sistema de Facturación</h1>
+
+  <div class="card mb-4">
+    <div class="card-header">Datos de la factura</div>
+
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Número de factura</label>
+          <input class="form-control" [(ngModel)]="numeroFactura">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Cliente</label>
+          <input class="form-control" [(ngModel)]="clienteNombre">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Identificación</label>
+          <input class="form-control" [(ngModel)]="clienteIdentificacion">
+        </div>
+
+        <div class="col-md-12">
+          <label class="form-label">Dirección</label>
+          <input class="form-control" [(ngModel)]="clienteDireccion">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header">Detalle de productos</div>
+
+    <div class="card-body">
+      <div class="row g-2 mb-2" *ngFor="let item of detalles; let i = index">
+        <div class="col-md-5">
+          <input class="form-control" placeholder="Producto" [(ngModel)]="item.producto">
+        </div>
+
+        <div class="col-md-2">
+          <input type="number" class="form-control" placeholder="Cantidad" [(ngModel)]="item.cantidad">
+        </div>
+
+        <div class="col-md-2">
+          <input type="number" class="form-control" placeholder="Precio" [(ngModel)]="item.precioUnitario">
+        </div>
+
+        <div class="col-md-2">
+          <input class="form-control" [value]="subtotalDetalle(item) | number:'1.2-2'" readonly>
+        </div>
+
+        <div class="col-md-1">
+          <button class="btn btn-danger w-100" (click)="eliminarDetalle(i)" *ngIf="detalles.length > 1">
+            X
+          </button>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary mt-3" (click)="agregarDetalle()">
+        Agregar producto
+      </button>
+
+      <button class="btn btn-primary mt-3 ms-2" (click)="guardarFactura()">
+        Guardar factura
+      </button>
+
+      <button class="btn btn-success mt-3 ms-2" (click)="generarPdf()">
+        Descargar PDF
+      </button>
+    </div>
+  </div>
+
+  <div #facturaPdf class="card factura-preview">
+    <div class="card-body">
+      <h2 class="text-center">FACTURA</h2>
+
+      <div class="row mt-4">
+        <div class="col-md-6">
+          <h5>Factura JS</h5>
+          <p>Aplicaciones Web</p>
+          <p>Ecuador</p>
+        </div>
+
+        <div class="col-md-6 text-md-end">
+          <p><strong>Número:</strong> {{ numeroFactura }}</p>
+          <p><strong>Fecha:</strong> {{ fecha | date:'dd/MM/yyyy' }}</p>
+        </div>
+      </div>
+
+      <hr>
+
+      <h5>Datos del cliente</h5>
+      <p><strong>Nombre:</strong> {{ clienteNombre }}</p>
+      <p><strong>Identificación:</strong> {{ clienteIdentificacion }}</p>
+      <p><strong>Dirección:</strong> {{ clienteDireccion }}</p>
+
+      <table class="table table-bordered mt-4">
+        <thead class="table-light">
+          <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio unitario</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of detalles">
+            <td>{{ item.producto }}</td>
+            <td>{{ item.cantidad }}</td>
+            <td>$ {{ item.precioUnitario | number:'1.2-2' }}</td>
+            <td>$ {{ subtotalDetalle(item) | number:'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="text-end">
+        <p><strong>Subtotal:</strong> $ {{ subtotal() | number:'1.2-2' }}</p>
+        <p><strong>IVA 15%:</strong> $ {{ iva() | number:'1.2-2' }}</p>
+        <h4>Total: $ {{ total() | number:'1.2-2' }}</h4>
+      </div>
+    </div>
+  </div>
+</div>
